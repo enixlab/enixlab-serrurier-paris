@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ENIX LAB® — ULTRA SUPREMACY 2026</title>
+    
+    <!-- ENGINES -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+
+    <!-- ELITE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Playfair+Display:ital,wght@0,900;1,900&family=Inter:wght@100;400;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { neural: '#0047FF', void: '#020203', metal: '#1A1A1F' },
+                    fontFamily: {
+                        sync: ['Syncopate', 'sans-serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        inter: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root { --blue: #0047FF; --void: #020203; }
+        body { background-color: #000; color: #fff; overflow-x: hidden; margin: 0; }
+        
+        /* 3D CANVAS LAYER */
+        #webgl-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+        /* RESPONSIVE BANNER - SVG TITLES FOR NO OVERFLOW */
+        .hero-title-wrap { width: 100%; height: 100svh; display: flex; align-items: center; justify-content: center; position: relative; }
+        .responsive-svg { width: 100%; max-width: 1400px; height: auto; }
+
+        /* LUXURY SECTIONS */
+        .section-wrap { position: relative; z-index: 10; min-height: 100vh; padding: 10vh 5vw; display: flex; align-items: center; }
+        
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(255,255,255,0.02), rgba(0,0,0,0.6));
+            backdrop-filter: blur(40px); border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-panel:hover { border-color: var(--blue); transform: translateY(-10px) scale(1.01); box-shadow: 0 40px 100px rgba(0,71,255,0.2); }
+
+        /* HUD & DECOR */
+        .hud-line { position: absolute; background: var(--blue); opacity: 0.2; }
+        .incision-x { height: 1px; width: 0; background: linear-gradient(90deg, transparent, var(--blue), transparent); transition: width 2s; }
+        .incision-x.active { width: 100%; }
+
+        ::-webkit-scrollbar { width: 0px; }
+        .noise-layer { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: 0.03; background-image: url('https://grainy-gradients.vercel.app/noise.svg'); }
+    </style>
+</head>
+<body class="font-inter antialiased selection:bg-blue-600">
+
+    <div class="noise-layer"></div>
+    <canvas id="webgl-bg"></canvas>
+
+    <!-- NAV -->
+    <nav class="fixed top-0 w-full z-[100] h-24 flex items-center px-12 justify-between bg-black/20 backdrop-blur-2xl border-b border-white/5">
+        <div class="flex items-center gap-4 group">
+            <div class="w-10 h-10 bg-blue-600 flex items-center justify-center font-sync text-black font-bold">E</div>
+            <span class="font-sync font-bold text-xl tracking-tighter hidden md:block">ENIX LAB®</span>
+        </div>
+        <div class="hidden lg:flex gap-16 font-mono text-[9px] tracking-[0.4em] uppercase text-zinc-500">
+            <a href="#mission" class="hover:text-blue-600 transition-all">01. Infiltration</a>
+            <a href="#arsenal" class="hover:text-blue-600 transition-all">02. Arsenal</a>
+            <a href="#method" class="hover:text-blue-600 transition-all">03. Verdict</a>
+        </div>
+        <button class="bg-white text-black font-sync px-8 py-3 text-[8px] tracking-widest hover:bg-blue-600 hover:text-white transition-all">
+            Infiltration
+        </button>
+    </nav>
+
+    <!-- SECTION 1 : HERO (OMNI-RESPONSIVE) -->
+    <header class="hero-title-wrap overflow-hidden">
+        <div class="relative z-10 w-full flex flex-col items-center px-6">
+            <div class="mb-12 reveal-hero opacity-0 translate-y-10">
+                <span class="font-mono text-blue-600 text-[10px] tracking-[1.5em] uppercase animate-pulse">Neural System v22.0 Online</span>
+            </div>
+            
+            <svg viewBox="0 0 1000 300" class="responsive-svg reveal-hero opacity-0 scale-90">
+                <text x="50%" y="40%" text-anchor="middle" class="font-playfair italic font-black" style="font-size: 180px; fill: white;">Détruire</text>
+                <text x="50%" y="85%" text-anchor="middle" class="font-sync font-bold" style="font-size: 100px; fill: #0047FF;">LA CONCURRENCE.</text>
+            </svg>
+
+            <div class="flex flex-col md:flex-row gap-16 mt-20 items-center reveal-hero opacity-0 translate-y-10">
+                <p class="max-w-md text-zinc-500 text-[10px] md:text-xs uppercase tracking-[0.4em] leading-loose text-center md:text-left border-l-0 md:border-l border-white/20 md:pl-8 italic">
+                    Nous ne gérons pas votre image. <br/>
+                    Nous <span class="text-white font-bold not-italic">infectons</span> votre marché pour en prendre le contrôle.
+                </p>
+                <div class="flex flex-col items-center md:items-start">
+                    <span class="font-sync text-6xl text-white tracking-tighter">840%</span>
+                    <span class="font-mono text-[8px] text-blue-600 tracking-[0.5em] uppercase">ROI Moyen</span>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 w-px h-24 bg-gradient-to-b from-transparent via-blue-600 to-transparent opacity-50"></div>
+    </header>
+
+    <!-- SECTION : LA FAILLE (STORYTELLING) -->
+    <section id="mission" class="section-wrap bg-void relative border-y border-white/5">
+        <div class="max-w-[1800px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-24 items-center w-full">
+            <div class="lg:col-span-7 reveal-scroll opacity-0 translate-y-10">
+                <h2 class="font-playfair text-[10vw] lg:text-[7vw] italic font-black leading-none mb-12">L'Incision <br/><span class="text-blue-600 opacity-50">Technique.</span></h2>
+                <div class="space-y-12 max-w-2xl font-inter text-zinc-400 text-lg uppercase tracking-widest leading-relaxed">
+                    <p>La plupart des agences cherchent à être "jolies". <span class="text-white font-bold italic">Nous cherchons à être inévitables.</span></p>
+                    <p class="text-sm text-zinc-500">ENIX LAB utilise des protocoles de cybersécurité pour saturer les SERPs et détourner le flux de vos rivaux avant même qu'ils ne voient l'attaque.</p>
+                    <div class="grid grid-cols-2 gap-8 pt-12">
+                        <div class="glass-panel p-10">
+                            <span class="font-sync text-4xl text-white block mb-2">2018</span>
+                            <span class="font-mono text-[8px] text-zinc-600 uppercase tracking-widest">Badge Google Premier</span>
+                        </div>
+                        <div class="glass-panel p-10">
+                            <span class="font-sync text-4xl text-blue-600 block mb-2">+14M€</span>
+                            <span class="font-mono text-[8px] text-zinc-600 uppercase tracking-widest">Revenue Generated</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-5 reveal-scroll opacity-0 scale-95" style="transition-delay: 0.2s">
+                <div class="aspect-[4/5] glass-panel p-4 group overflow-hidden relative border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070" class="w-full h-full object-cover grayscale brightness-50 group-hover:scale-110 group-hover:grayscale-0 transition-all duration-[2s]" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-600/30 to-transparent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARSENAL : LES 16 SERVICES (GRID DE LUXE) -->
+    <section id="arsenal" class="py-40 bg-void px-12 relative z-10">
+        <div class="max-w-[1800px] mx-auto">
+            <div class="mb-32 flex flex-col md:flex-row justify-between items-end border-b border-white/5 pb-16">
+                <h2 class="font-sync text-6xl md:text-8xl uppercase tracking-tighter">L'Arsenal.</h2>
+                <p class="font-mono text-[8px] text-zinc-600 text-right uppercase tracking-[0.5em] mt-8">16 Unités de Frappe <br/> Zéro Défaillance</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 border border-white/5">
+                {[
+                    {t: "Lead Invasion™", d: "Extraction chirurgicale de leads. Nous traquons vos clients à la source.", u: "NOX"},
+                    {t: "Void Web Core", d: "Architecture Next.js 14 sub-seconde. Design brutaliste de luxe.", u: "YUREI"},
+                    {t: "Domination SEO", d: "Infiltration totale des SERPs. Contrôle des mots-clés stratégiques.", u: "RUMPEL"},
+                    {t: "Ads Strike", d: "Protection anti-fraude Google. Chaque euro investi revient multiplié.", u: "VIRUS"},
+                    {t: "Neuro Copywriting", d: "Mots de haute précision. Nous hackons la psychologie de vos prospects.", u: "VENOM"},
+                    {t: "Fiscal Systems™", d: "Structure LLC/LTD et optimisation offshore. Confidentialité totale.", u: "YUREI"},
+                    {t: "IA Deployment", d: "Automatisation radicale de vos processus. Employés numériques 24/7.", u: "RUMPEL"},
+                    {t: "Reputation Armor", d: "Nettoyage d'avis Google et protection de marque proactive.", u: "NOX"}
+                ].map((s, i) => (
+                    <div key={i} class="bg-black p-12 h-[450px] flex flex-col justify-between group hover:bg-blue-600 transition-all duration-700 reveal-scroll opacity-0 translate-y-10" style={`transition-delay: ${i*0.05}s`}>
+                        <span class="font-mono text-zinc-600 group-hover:text-black/50 text-[10px] uppercase tracking-widest italic">UNIT {s.u}</span>
+                        <div>
+                            <h4 class="font-sync text-2xl mb-6 group-hover:text-black transition-colors">{s.t}</h4>
+                            <p class="font-inter text-[10px] text-zinc-500 group-hover:text-black/70 leading-relaxed uppercase tracking-widest">{s.d}</p>
+                        </div>
+                        <div class="pt-8 border-t border-white/5 group-hover:border-black/20 font-mono text-[8px] text-zinc-700 group-hover:text-black/50">OPERATIONAL STATUS: ACTIVE</div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION : VERDICT (RÉASSURANCE MASSIVE) -->
+    <section id="verdict" class="py-60 bg-black px-12 relative overflow-hidden">
+        <div class="max-w-[1800px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-24 items-center">
+            <div class="lg:col-span-4 reveal-scroll opacity-0 translate-y-10">
+                <h2 class="font-playfair text-[8vw] lg:text-[6vw] italic font-black leading-none mb-12 text-white">Le Verdict <br/><span class="text-blue-600 opacity-50">Élite.</span></h2>
+                <p class="text-xs text-zinc-500 uppercase tracking-[0.5em] leading-loose">
+                    La preuve par l'impact chirurgical. <br/> Ce que disent les leaders de marché qui ont choisi la mutation.
+                </p>
+                <div class="mt-20 flex gap-12 grayscale opacity-30 hover:opacity-100 transition-all duration-1000">
+                    <span class="font-sync text-2xl">BFM TV</span>
+                    <span class="font-sync text-2xl">CNEWS</span>
+                </div>
+            </div>
+            <div class="lg:col-span-8 space-y-12">
+                <div class="glass-panel p-20 relative overflow-hidden group reveal-scroll opacity-0 translate-y-10">
+                    <div class="text-blue-600 text-3xl mb-12 italic tracking-tighter">"UNE ARME DE DESTRUCTION."</div>
+                    <p class="font-playfair text-4xl italic text-white mb-16 leading-tight">
+                        "Enix Lab a littéralement hacké notre marché. En 3 mois, nous avons dépassé notre CA annuel. Brutal et inévitable."
+                    </p>
+                    <div class="flex items-center gap-8">
+                        <div class="w-20 h-20 bg-zinc-800 rounded-full overflow-hidden border border-blue-600/30">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop" class="w-full h-full object-cover grayscale" />
+                        </div>
+                        <div>
+                            <p class="font-sync text-xl uppercase">Marc-A. D.</p>
+                            <p class="font-mono text-[9px] text-blue-600 uppercase tracking-widest mt-2">CEO - NEON GLOBAL DEFENSE</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER : NO MERCY -->
+    <footer class="py-60 bg-black border-t border-white/5 text-center px-12 relative overflow-hidden">
+        <h2 class="font-sync text-[18vw] font-black text-white/5 select-none hover:text-blue-900 transition-all duration-1000 uppercase">No Mercy.</h2>
+        <div class="absolute bottom-24 w-full flex flex-col items-center">
+            <p class="font-sync text-4xl uppercase mb-8 tracking-widest">Enix Lab®</p>
+            <p class="font-mono text-[9px] text-zinc-700 tracking-[1em] uppercase mb-12">Paris • Dubaï • New York</p>
+            <a href="mailto:black-ops@enix-lab.com" class="font-mono text-blue-600 text-[10px] tracking-[0.5em] uppercase border-b border-blue-600 pb-2 hover:text-white transition-all">Lancer l'Infiltration</a>
+        </div>
+    </footer>
+
+    <script>
+        // 1. ENGINE (LENIS)
+        const lenis = new Lenis();
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // 2. WEBGL (GHOST) - LIQUID GLASS NOYAU
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('webgl-bg'), alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // Glass Material Simulation
+        const geometry = new THREE.TorusKnotGeometry(10, 3, 300, 20);
+        const material = new THREE.MeshPhongMaterial({
+            color: 0x0047FF,
+            wireframe: true,
+            emissive: 0x0047FF,
+            emissiveIntensity: 0.5,
+            transparent: true,
+            opacity: 0.2
+        });
+
+        const knot = new THREE.Mesh(geometry, material);
+        scene.add(knot);
+
+        scene.add(new THREE.AmbientLight(0x404040, 2));
+        const light = new THREE.DirectionalLight(0xffffff, 2);
+        light.position.set(5, 5, 5);
+        scene.add(light);
+
+        camera.position.z = 40;
+
+        // 3. ANIMATION LOOP
+        const clock = new THREE.Clock();
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth - 0.5);
+            mouseY = (e.clientY / window.innerHeight - 0.5);
+        });
+
+        const animate = () => {
+            const time = clock.getElapsedTime();
+            knot.rotation.y = time * 0.1 + mouseX * 0.5;
+            knot.rotation.x = time * 0.05 + mouseY * 0.5;
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        };
+        animate();
+
+        // 4. CHOREOGRAPHY (GSAP)
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.to(".reveal-hero", { opacity: 1, y: 0, scale: 1, duration: 1.5, stagger: 0.3, ease: "power4.out", delay: 0.5 });
+
+        gsap.utils.toArray('.reveal-scroll').forEach(el => {
+            gsap.to(el, {
+                scrollTrigger: { trigger: el, start: "top 85%" },
+                opacity: 1, y: 0, scale: 1, duration: 1.5, ease: "power3.out"
+            });
+        });
+
+        // 3D Morph on scroll
+        gsap.to(knot.scale, {
+            scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 1 },
+            x: 1.5, y: 1.5, z: 1.5
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
